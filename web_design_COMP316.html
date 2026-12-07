@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEB DESIGN - COMP316</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: lightblue;
+      color: #17324d;
+    }
+    .container {
+      width: 100%;
+      max-width: 650px;
+      padding: 38px 28px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(23, 50, 77, 0.15);
+    }
+    .course {
+      margin: 0;
+      color: #14527a;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+    .code {
+      margin: 8px 0 28px;
+      font-weight: bold;
+      color: #45677f;
+    }
+    .student-label {
+      margin-bottom: 10px;
+      color: #547286;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+    }
+    .student-name {
+      margin: 0 0 14px;
+      font-size: 1.8rem;
+      overflow-wrap: anywhere;
+    }
+    .reg-number {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #e2f3fb;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    .page-count {
+      margin: 28px 0 18px;
+      color: #547286;
+      font-size: 0.9rem;
+    }
+    .navigation {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 22px;
+      background: #176b9b;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #104d72; }
+    button:disabled {
+      background: #a9bdc9;
+      cursor: not-allowed;
+    }
+    .home { background: #527b91; }
+    button:focus-visible {
+      outline: 3px solid #f0a830;
+      outline-offset: 3px;
+    }
+    @media (max-width: 480px) {
+      .container { padding: 30px 18px; }
+      .course { font-size: 1.65rem; }
+      .student-name { font-size: 1.45rem; }
+      button { flex: 1 1 110px; padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1 class="course">WEB DESIGN</h1>
+    <p class="code">COURSE CODE: COMP316</p>
+
+    <p class="student-label">Student Details</p>
+    <h2 class="student-name" id="studentName">GEORGE SIMIYU</h2>
+    <p class="reg-number" id="regNumber">COM/036/24</p>
+
+    <p class="page-count" id="pageCount" aria-live="polite">Student 1 of 5</p>
+
+    <nav class="navigation" aria-label="Student pages">
+      <button id="backButton" type="button" disabled>BACK</button>
+      <button class="home" id="homeButton" type="button">HOME</button>
+      <button id="nextButton" type="button">NEXT</button>
+    </nav>
+  </main>
+
+  <script>
+    const students = [
+      { name: "GEORGE SIMIYU", registration: "COM/036/24" },
+      { name: "SANDRA BOCHERE", registration: "COM/103/24" },
+      { name: "SAIDI SULEIMAN NDARO", registration: "COM/005/24" },
+      { name: "NEVIL WEKESA", registration: "COM/023/23" },
+      { name: "CYNTHIA ALUOCH", registration: "COM/089/24" }
+    ];
+
+    let currentStudent = 0;
+
+    const studentName = document.getElementById("studentName");
+    const regNumber = document.getElementById("regNumber");
+    const pageCount = document.getElementById("pageCount");
+    const backButton = document.getElementById("backButton");
+    const nextButton = document.getElementById("nextButton");
+    const homeButton = document.getElementById("homeButton");
+
+    function displayStudent() {
+      const student = students[currentStudent];
+      studentName.textContent = student.name;
+      regNumber.textContent = student.registration;
+      pageCount.textContent = `Student ${currentStudent + 1} of ${students.length}`;
+      backButton.disabled = currentStudent === 0;
+      nextButton.disabled = currentStudent === students.length - 1;
+    }
+
+    backButton.addEventListener("click", () => {
+      if (currentStudent > 0) {
+        currentStudent--;
+        displayStudent();
+      }
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (currentStudent < students.length - 1) {
+        currentStudent++;
+        displayStudent();
+      }
+    });
+
+    homeButton.addEventListener("click", () => {
+      currentStudent = 0;
+      displayStudent();
+    });
+
+    displayStudent();
+  </script>
+</body>
+</html>
